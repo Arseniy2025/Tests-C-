@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МирИгрушек</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="pictures/icon.png" type="image/png">
+</head>
+<body>
+
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <img src="pictures/logo.png" alt="Логотип МирИгрушек" class="logo">
+            <h1>Вход в систему</h1>
+            <form id="login-form">
+                <input type="text" id="login" placeholder="Логин (Email)" required>
+                <input type="password" id="password" placeholder="Пароль" required>
+                <button type="submit" class="btn-primary">Войти</button>
+                <button type="button" id="guest-btn" class="btn-secondary">Войти как гость</button>
+            </form>
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="catalog-screen" class="screen">
+        <header>
+            <div class="header-left">
+                <img src="pictures/logo.png" alt="Логотип" class="header-logo">
+                <h2>Каталог товаров</h2>
+            </div>
+            <div class="header-right">
+                <span id="user-role-display"></span>
+                <button id="logout-btn" class="btn-secondary">Выйти</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="filters-panel" class="hidden">
+                <input type="text" id="search-input" placeholder="Поиск по названию...">
+                <select id="sort-select">
+                    <option value="none">Без сортировки</option>
+                    <option value="price-asc">Цена (по возрастанию)</option>
+                    <option value="price-desc">Цена (по убыванию)</option>
+                    <option value="stock-asc">Кол-во на складе (по возрастанию)</option>
+                </select>
+            </div>
+
+            <div id="products-grid" class="products-grid">
+            </div>
+        </main>
+    </div>
+
+    <div id="orders-screen" class="screen">
+        <header>
+            <div class="header-left">
+                <img src="pictures/logo.png" alt="Логотип" class="header-logo">
+                <h2>Управление заказами</h2>
+            </div>
+            <div class="header-right">
+                <button id="back-to-catalog" class="btn-secondary">В каталог</button>
+                <button id="logout-btn-orders" class="btn-secondary">Выйти</button>
+            </div>
+        </header>
+        <main>
+            <table id="orders-table">
+                <thead>
+                    <tr>
+                        <th>Номер</th>
+                        <th>Артикул заказа</th>
+                        <th>Дата заказа</th>
+                        <th>Адрес ПВЗ</th>
+                        <th>Клиент</th>
+                        <th>Код</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 id="modal-title">Добавить товар</h3>
+            <form id="product-form">
+                <input type="hidden" id="product-id">
+                <input type="text" id="product-name" placeholder="Наименование" required>
+                <input type="number" id="product-price" placeholder="Цена" required>
+                <input type="number" id="product-stock" placeholder="Кол-во на складе" required>
+                <select id="product-discount">
+                    <option value="0">Скидка 0%</option>
+                    <option value="5">Скидка 5%</option>
+                    <option value="10">Скидка 10%</option>
+                    <option value="15">Скидка 15%</option>
+                    <option value="20">Скидка 20%</option>
+                </select>
+                <textarea id="product-desc" placeholder="Описание"></textarea>
+                <button type="submit" class="btn-primary">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
